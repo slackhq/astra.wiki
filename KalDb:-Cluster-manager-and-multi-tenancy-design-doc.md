@@ -1,8 +1,3 @@
-# KalDb: Cluster manager and multi-tenancy design.
-
-### Status: In review.
-
-
 KalDb contains multiple components that should successfully interact to for successfully index and query the log data. This document describes the metadata and cluster management operations needed to orchestrate the indexing, storing and serving the log data. 
 
 # Metadata types (Summary)
@@ -29,9 +24,9 @@ The following components are in cluster manager to orchestrate these operations:
 |CacheEvictor	|Evicts replicas from cache.	|Runs periodically.	|
 |RecoveryTaskAssigner	|Assigns recovery tasks to recovery nodes.	|Change in recovery tasks.	|
 |Snapshot manager	|Manages snapshot metadata and deletes older snapshot data from S3.	|Runs periodically.	|
-|Restore manager	|Restores older indices by creating replicas.	|Runs on demand when an external request is placed.	|
-|Node Monitor	|Monitors the state of metadata nodes. Identify cache nodes stuck in a specific state, recovery nodes stuck in a specific state, invalid snapshot metadata etc..	|Runs periodically.	|
-|PartitionAllocator	|Allocates partitions to indexers and ensures multi-tenancy.	|Runs on demand when a new services are added to the cluster.	|
+|Restore manager(TBD)	|Restores older indices by creating replicas.	|Runs on demand when an external request is placed.	|
+|Node Monitor(TBD)	|Monitors the state of metadata nodes. Identify cache nodes stuck in a specific state, recovery nodes stuck in a specific state, invalid snapshot metadata etc..	|Runs periodically.	|
+|PartitionAllocator(TBD)	|Allocates partitions to indexers and ensures multi-tenancy.	|Runs on demand when a new services are added to the cluster.	|
 
 # **Indexer life cycle.**
 
