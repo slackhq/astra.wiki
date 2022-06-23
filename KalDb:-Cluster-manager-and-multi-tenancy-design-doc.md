@@ -20,7 +20,7 @@ The following components are in cluster manager to orchestrate these operations:
 |Compoent	|Purpose	|Runs when	|
 |---	|---	|---	|
 |Replica creator	|Creates replicas out of snapshots for assignment.	|Change in snapshots metadata.	|
-|CacheAssigner	|Assigns [replicas to cache nodes](https://slack.quip.com/8cy6A3izjoUp/KalDb-Cluster-management-multi-tenancy-and-metadata-design#WGFACAfYTUR).	|Change in replica metadata or cache node metadata.	|
+|CacheAssigner	|Assigns replicas to cache nodes using cache assignment protocol. |Change in replica metadata or cache node metadata.	|
 |CacheEvictor	|Evicts replicas from cache.	|Runs periodically.	|
 |RecoveryTaskAssigner	|Assigns recovery tasks to recovery nodes.	|Change in recovery tasks.	|
 |Snapshot manager	|Manages snapshot metadata and deletes older snapshot data from S3.	|Runs periodically.	|
