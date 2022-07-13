@@ -4,7 +4,7 @@ KalDb contains multiple components that should successfully interact to for succ
 
 |Metadata type	|Notes	|Node type	|Updatable	|
 |---	|---	|---	|---	|
-|Service	|Contains the name of the service and a list of partitions associated with it.	|Persistent	|Yes	|
+|Service(DataSet)	|Contains the name of the service and a list of partitions associated with it.	|Persistent	|Yes	|
 |Snapshot	|Contains the data about the snapshot like service name, name, blob store path, start time, end time of the data in it.	|Persisent	|No	|
 |Replica	|Replica metadata is assigned to a cache node. It contains a pointer to the snapshot being served and the status of the snapshot.	|Persistent	|No	|
 |CacheNode	|Contains the name of the cache node and it's status. A cache node contains the following states depicting it's life cycle: Unknown, Free (for assignment), Assigned (assigned a replica), Loading (loading data from S3), Live (available for query), Evict (evict the assigned replica), Evicting (evicting the data from cache). |Ephemeral	|Yes	|
