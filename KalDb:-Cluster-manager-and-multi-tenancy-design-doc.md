@@ -25,7 +25,7 @@ The following components are in cluster manager to orchestrate these operations:
 |RecoveryTaskAssigner	|Assigns recovery tasks to recovery nodes.	|Change in recovery tasks.	|
 |Snapshot manager	|Manages snapshot metadata and deletes older snapshot data from S3.	|Runs periodically.	|
 |Restore manager(TBD)	|Restores older indices by creating replicas.	|Runs on demand when an external request is placed.	|
-|Node Monitor(TBD)	|Monitors the state of metadata nodes. Identify cache nodes stuck in a specific state, recovery nodes stuck in a specific state, invalid snapshot metadata etc..	|Runs periodically.	|
+|Cluster Monitor(TBD)	|Monitors the state of metadata nodes. Identify cache nodes stuck in a specific state, recovery nodes stuck in a specific state, invalid snapshot metadata etc..	|Runs periodically.	|
 |PartitionAllocator(TBD)	|Allocates partitions to indexers and ensures multi-tenancy.	|Runs on demand when a new services are added to the cluster.	|
 
 # **Indexer life cycle.**
