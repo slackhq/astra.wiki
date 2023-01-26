@@ -31,6 +31,25 @@
 > ℹ️ Solr: See `AvgAgg` - note that Solr combines the previously defined concepts of Aggregator and InternalAggregation into a single class. Also see `FacetMerger`.
 
 # Request/Response
+
+```mermaid
+sequenceDiagram;
+  participant esApi as EsApi
+  participant searchHandler as SearchHandler 
+  participant shardHandler as ShardHandler
+  participant chunkManager as ChunkManager
+  participant logsearcher as LogSearcherImpl
+
+  esApi->>searchHandler: parseRequest(String)
+  searchHandler->>shardHandler: handleRequest(SearchRequest)
+  shardHandler->>chunkManager: submit(InternalRequest)
+  chunkManager->>logsearcher: query(InternalRequest)
+  logsearcher->>chunkManager: InternalResponse
+  chunkManager->>shardHandler: InternalResponse
+  shardHandler->>searchHandler: InternalResponse
+  searchHandler->>esApi: 
+```
+
 ## SearchRequest
 * Top level search request as provided to the query node
 * Contains all original query information, as well as the requested aggregations
