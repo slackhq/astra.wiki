@@ -1,13 +1,14 @@
 # Aggregators
 * Implement Lucene Leaf collectors
 * Can be either a bucket or metric aggregators
-* Implement a method to build InternalAggregations
+* Implements a method to build InternalAggregations
 
 ## Bucket aggregators
 * Will have nested aggregators, of either Bucket or Metric type
 * Implements aggregators such as DateHistogram, Terms, etc.
 
 > ℹ️ OpenSearch: See `BucketsAggregator`, `DateRangeHistogramAggregator`
+>  
 > ℹ️ Solr: See `FacetRange`, `FacetFieldMerger` / `FacetRangeMerger`
 
 ## Metric aggregators
@@ -16,6 +17,7 @@
 * Can have sibling metric aggregators, such as requesting the count and sum of a field in one query
 
 > ℹ️ OpenSearch: See `AverageAggregator`, `ValueCountAggregator`
+>
 > ℹ️ Solr: See `AvgAgg` - note that Solr combines the previously defined concepts of Aggregator and InternalAggregation into a single class
 
 # InternalAggregations
@@ -24,6 +26,7 @@
 * Each sub class implements a finalize method that returns the actual result. In the example of InternalAvgAggregation, it may internally track count and sum but the finalized method would return the actual average result
 
 > ℹ️ OpenSearch: See `InternalAggregation`, `InternalAvg`
+>
 > ℹ️ Solr: See `AvgAgg` - note that Solr combines the previously defined concepts of Aggregator and InternalAggregation into a single class. Also see `FacetMerger`.
 
 # SearchRequest
@@ -45,6 +48,7 @@
 * Can be represented via a GRPC api
 
 > ℹ️ OpenSearch: See `SearchContext`, `QueryPhase.execute()`
+>
 > ℹ️ Solr: See `ShardRequest`
 
 # InternalResponse
@@ -53,4 +57,5 @@
 * Can be represented via a GRPC api
 
 > ℹ️ OpenSearch: See `SearchContext.queryResults()`, `QuerySearchResult`
+>
 > ℹ️ Solr: See `ShardResponse`
