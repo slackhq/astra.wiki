@@ -24,25 +24,27 @@
 * Specific internal aggregations extend this base class (ie, InternalCountAggregation, InternalAvgAggregation, etc)
 * Each sub class implements a reduce method that can take multiple instances of itself and return a single merged instance
 * Each sub class implements a finalize method that returns the actual result. In the example of InternalAvgAggregation, it may internally track count and sum but the finalized method would return the actual average result
+* Can be infinitely merged until finalized - this allows for merging chunk results, then merging shard results before finalizing in the query layer
 
 > ℹ️ OpenSearch: See `InternalAggregation`, `InternalAvg`
 >
 > ℹ️ Solr: See `AvgAgg` - note that Solr combines the previously defined concepts of Aggregator and InternalAggregation into a single class. Also see `FacetMerger`.
 
-# SearchRequest
+# Request/Response
+## SearchRequest
 * Top level search request as provided to the query node
 * Contains all original query information, as well as the requested aggregations
 * Will eventually be accessible via a GRPC api
 
 > ℹ️ Solr: See `SolrQueryRequest`, `SearchHandler.handleRequestBody()`
 
-# SearchResponse
+## SearchResponse
 * Top level search response as returned by the query node for a user query
 * Will eventually be accessible via a GRPC api
 
 > ℹ️ Solr: See `SolrQueryResponse`
 
-# InternalRequest
+## InternalRequest
 * Search request as provided to Shard/Chunk/LogSearcher
 * May have additional information amended while passing along from query to index/cache to individual chunk
 * Can be represented via a GRPC api
@@ -51,7 +53,7 @@
 >
 > ℹ️ Solr: See `ShardRequest`
 
-# InternalResponse
+## InternalResponse
 * Response type returned from the LogSearcher/Chunk/Shard
 * Contains the query results, InternalAggreagtion objects
 * Can be represented via a GRPC api
