@@ -58,7 +58,7 @@ sequenceDiagram;
   end
   shardHandler-->>searchHandler: InternalResponse
   deactivate shardHandler
-  searchHandler-->>esApi: InternalResponse
+  searchHandler-->>esApi: SearchResponse
   deactivate searchHandler
 ```
 
