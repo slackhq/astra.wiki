@@ -41,13 +41,25 @@ sequenceDiagram;
   participant logsearcher as LogSearcherImpl
 
   esApi->>searchHandler: parseRequest(String)
+  activate searchHandler
   searchHandler->>shardHandler: handleRequest(SearchRequest)
+  activate shardHandler
+  loop n shards
   shardHandler->>chunkManager: submit(InternalRequest)
+  activate chunkManager
+  loop n chunks
   chunkManager->>logsearcher: query(InternalRequest)
-  logsearcher->>chunkManager: InternalResponse
-  chunkManager->>shardHandler: InternalResponse
-  shardHandler->>searchHandler: InternalResponse
-  searchHandler->>esApi: 
+  activate logsearcher
+  logsearcher-->>chunkManager: InternalResponse
+  deactivate logsearcher
+  end
+  chunkManager-->>shardHandler: InternalResponse
+  deactivate chunkManager
+  end
+  shardHandler-->>searchHandler: InternalResponse
+  deactivate shardHandler
+  searchHandler-->>esApi: InternalResponse
+  deactivate searchHandler
 ```
 
 ## SearchRequest
