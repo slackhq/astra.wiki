@@ -1,6 +1,6 @@
 ## Recommended configs
 
-### maxNeverUsedIntervalMs
+### znode.container.maxNeverUsedIntervalMs
 This is the amount of time a container can exist without children before it is eligible for deleting. This happens when a node crashes while attempting to create a znode, and only the parent is left (partitioned metadata stores).
 
 ```
