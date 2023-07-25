@@ -1,5 +1,6 @@
 ## August 2023 - October 2023
-* TBD
+* [Improve indexer reliability](https://github.com/slackhq/kaldb/milestone/4)
+* [Improve support for longer retention](https://github.com/slackhq/kaldb/milestone/5)
 
 ## May 2023 - July 2023
 * [Zookeeper scalability](https://github.com/slackhq/kaldb/milestone/1)
