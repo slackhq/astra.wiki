@@ -11,6 +11,15 @@ znode.container.maxNeverUsedIntervalMs=10000
 
 https://zookeeper.apache.org/doc/r3.6.1/zookeeperAdmin.html#sc_performance_options
 
+Note this is a java system property, and must be set similar to the following:
+
+```java
+exec java -cp "$CLASSPATH" \
+-Dznode.container.maxNeverUsedIntervalMs=10000 \
+-XX:+UseG1GC -XX:MaxGCPauseMillis=200 -Xms2g -Xmx2g \
+org.apache.zookeeper.server.quorum.QuorumPeerMain "$@"
+```
+
 ## Troubleshooting
 
 ### jute.maxbuffer
