@@ -1,14 +1,14 @@
 ### Table of contents
-- Roadmap
-- Onboarding
+- [Roadmap](https://github.com/slackhq/kaldb/wiki/Roadmap)
+- [Onboarding](https://github.com/slackhq/kaldb/wiki/Onboarding)
 - Components
-  - Preprocessor
-  - Indexer
-  - Cache
-  - Manager
-  - Query
-  - Recovery
+  - [Preprocessor](https://github.com/slackhq/kaldb/wiki/Component:-Preprocessor)
+  - [Indexer](https://github.com/slackhq/kaldb/wiki/Component:-Indexer)
+  - [Cache](https://github.com/slackhq/kaldb/wiki/Component:-Cache)
+  - [Manager](https://github.com/slackhq/kaldb/wiki/Component:-Manager)
+  - [Query](https://github.com/slackhq/kaldb/wiki/Component:-Query)
+  - [Recovery](https://github.com/slackhq/kaldb/wiki/Component:-Recovery)
 - Dependencies
-  - Zookeeper
+  - [Zookeeper](https://github.com/slackhq/kaldb/wiki/Zookeeper)
 - Architecture
-  - Aggregators
+  - [Aggregators](https://github.com/slackhq/kaldb/wiki/Aggregators)
