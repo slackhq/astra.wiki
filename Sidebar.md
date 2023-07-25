@@ -1,0 +1,12 @@
+* Roadmap
+* Onboarding
+* Components
+  - Preprocessor
+  - Indexer
+  - Cache
+  - Manager
+  - Query
+  - Recovery
+* Dependencies
+  - Zookeeper
+* Architecture
