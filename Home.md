@@ -12,3 +12,17 @@
   - [Zookeeper](https://github.com/slackhq/kaldb/wiki/Zookeeper)
 - Architecture
   - [Aggregators](https://github.com/slackhq/kaldb/wiki/Aggregators)
+
+
+### System overview
+![architecture](https://github.com/slackhq/kaldb/assets/771133/cb5c785c-3ddf-46f5-a801-ae42792b812d)
+
+KalDB is a Lucene based, cloud native log store build using the [Aggregator/Leaf/Tailer architecture](https://rockset.com/blog/aggregator-leaf-tailer-an-architecture-for-live-analytics-on-event-streams/).
+This cloud-native architecture allows us to separate the compute from durability and storage. The durability of 
+un-indexed data is provided by Kafka, and the storage for indexed data is provided by S3.
+
+Since KalDB indexers are stateless, we can dynamically scale up indexer nodes during peak hours to guarantee real-time 
+ingestion of logs. We are able to scale down trivially as well because of this property. This helps us tackle the peak
+ingestion problem. Further, during peak ingest we would also like to prioritize ingesting fresh logs over older logs, 
+since fresh logs provide us a real time view into the current state of the system which is essential to evaluate if a 
+fix is having the desired impact or not.
