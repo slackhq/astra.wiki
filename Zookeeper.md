@@ -1,3 +1,35 @@
+
+## Recommended architecture
+
+* Five nodes in quorum 
+* Observers serving all direct client traffic
+  * Quorum members excluded from DNS, only serving forwarded observer requests
+
+### References
+* https://medium.com/airbnb-engineering/migrating-kafka-transparently-between-zookeeper-clusters-e68a75062f65
+* https://blog.twitter.com/engineering/en_us/topics/infrastructure/2018/zookeeper-at-twitter
+
+```mermaid
+flowchart TD
+  kaldb[KalDB]
+  kaldb -- kaldb-zookeeper-observers.internal --> observers
+  subgraph observers[observers]
+    obs1[observer]
+    obs2[observer]
+    obs3[observer]
+    obs4[observer]
+    obs5[observer]
+  end
+  observers --> quorum
+  subgraph quorum
+    fol1[follower]
+    fol2[follower]
+    fol3[follower]
+    fol4[follower]
+    leader{{leader}}
+  end
+```
+
 ## Recommended configs
 
 ### znode.container.maxNeverUsedIntervalMs
