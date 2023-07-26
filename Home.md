@@ -25,4 +25,34 @@ ingestion problem. Further, during peak ingest we would also like to prioritize 
 since fresh logs provide us a real time view into the current state of the system which is essential to evaluate if a 
 fix is having the desired impact or not.
 
-![architecture](https://github.com/slackhq/kaldb/assets/771133/cb5c785c-3ddf-46f5-a801-ae42792b812d)
+```mermaid
+flowchart TD
+  subgraph ingest
+    http{{http}}
+    kafka1{{kafka}}
+  end
+preprocessor
+ingest --> preprocessor
+preprocessor --> kafka2
+kafka2{{kafka}}
+kafka2 --> indexer
+kafka2 --> recovery
+indexer --> s3
+manager
+manager <-.-> zk
+indexer <-.-> zk
+cache <-.-> zk
+recovery <-.-> zk
+preprocessor <-.-> zk
+query <-.-> zk
+zk[(zk)]
+grafana -- kaldb-query.internal --> query
+query
+query --> cache
+query --> indexer
+cache
+s3 --> cache
+recovery
+recovery --> s3
+s3{{s3}}
+```
