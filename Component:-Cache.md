@@ -14,6 +14,8 @@ Cache nodes should be deployed as slowly as reasonably possible. This is due to 
 needs to have its assignments picked up and downloaded by another cache node. If too many cache nodes are being 
 restarted at once this can cause a temporary reduction in chunks served for queries, resulting in incomplete data.
 
+> ⚠️ The cache nodes make significant use of Linux virtual memory via `mmap`. The default value is highly likely to be too low for most use cases, and should be increased per [Native memory allocation](#native-memory-allocation-mmap-failed).
+
 ### Adding capacity
 Capacity can be safely added or reduced at any time. The manager will attempt to prioritize newer chunks in the event
 the configured replica retention is higher than the available capacity. This would appear in operation if you configured
@@ -36,6 +38,27 @@ sum by (replicaset) (sum_over_time(replica_assign_available_capacity{kaldb_clust
 ```
 
 ## Troubleshooting
+
+### Native memory allocation (mmap) failed
+This happens when a sufficiently large amount of cache slots are configured on a cache node. By default the linux kernel is configured with a limit of `65536` for the `vm.max_map_count`. Each cache slot on KalDB can consume several hundred mmap entries, which will eventually cause the JVM to crash with an error similar to the following:
+
+```
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 65536 bytes for committing reserved memory.
+```
+
+Increasing the kernel limit like the following will prevent this for most use cases:
+```
+sysctl -w vm.max_map_count=262144
+```
+To observe the current mmap limit:
+```
+sysctl vm.max_map_count
+```
+To monitor the currently consumed process mmap count, substitute the PID of the KalDB JVM into `[PROVIDE_KALDB_JAVA_PID_HERE]`. This will print the current consumed value every 5 seconds, along with the current timestamp.
+```
+while true; do cat /proc/[PROVIDE_KALDB_JAVA_PID_HERE]/maps | wc -l; date; sleep 5; done
+```
 
 ### Chunk assignment or evictions failed
 This indicates that the cache nodes are successfully receiving assignments, but are failing to download or evict and 
