@@ -1,4 +1,5 @@
 ## November 2023 - January 2024 [24Q4]
+* [KalDB Grafana plugin improvements](https://github.com/slackhq/slack-kaldb-app/milestone/1)
 
 ## August 2023 - October 2023 [24Q3]
 * [Improve indexer reliability](https://github.com/slackhq/kaldb/milestone/4)
