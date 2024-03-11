@@ -11,8 +11,8 @@
 
 ```mermaid
 flowchart TD
-  kaldb[KalDB]
-  kaldb -- kaldb-zookeeper-observers.internal --> observers
+  astra[Astra]
+  astra -- astra-zookeeper-observers.internal --> observers
   subgraph observers[observers]
     obs1[observer]
     obs2[observer]
