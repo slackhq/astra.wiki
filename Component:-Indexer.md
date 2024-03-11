@@ -1,4 +1,4 @@
-The KalDB indexer nodes are responsible for consuming messages from their assigned Kafka partition, indexing this data
+The indexer nodes are responsible for consuming messages from their assigned Kafka partition, indexing this data
 into a Lucene index, and providing query capabilities until this chunk is successfully uploaded to S3.
 
 ## System design
