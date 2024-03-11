@@ -6,7 +6,7 @@ IntelliJ run configs are provided for all node types, and execute using the prov
 configurations are stored in the `.run` folder and should automatically be detected by IntelliJ upon importing the
 project.
 
-To start KalDB and it's dependencies (Zookeeper, Kafka, S3) you can use the provided docker compose file:
+To start Astra and it's dependencies (Zookeeper, Kafka, S3) you can use the provided docker compose file:
 
 ```bash
 docker-compose up
