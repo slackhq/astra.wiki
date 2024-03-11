@@ -1,4 +1,4 @@
-The KalDB manager node is responsible for coordination over the entire system. This node handles creation of replicas,
+The manager node is responsible for coordination over the entire system. This node handles creation of replicas,
 assignments for cache nodes and recovery indexers, and is responsible for detecting system anomalies.
 
 ## System design
