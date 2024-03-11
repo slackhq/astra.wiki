@@ -1,4 +1,4 @@
-The KalDB recovery nodes are responsible for back-filling data when the indexers make a determination to skip to the 
+The recovery nodes are responsible for back-filling data when the indexers make a determination to skip to the 
 current HEAD of the Kafka topic. A recovery task will be created by the indexer, and then the manager will assign this
 task to individual recovery nodes. Recovery nodes do not serve data, and are tuned to quickly index and upload the 
 missing data, so that they can be served by cache nodes.
