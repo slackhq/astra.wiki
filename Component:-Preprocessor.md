@@ -1,4 +1,4 @@
-The KalDB preprocessor nodes are responsible for consuming from an upstream (kafka/http ingest) and sending 
+The preprocessor nodes are responsible for consuming from an upstream (kafka/http ingest) and sending 
 appropriately formatted messages to the indexers. The preprocessors apply rate-limiting and service assignments, as 
 well as ensuring the messages sent to the indexers are all the same message format.
 
