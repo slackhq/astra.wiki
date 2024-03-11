@@ -1,4 +1,4 @@
-The KalDB query nodes are responsible for taking a user query, fanning this out to all indexers and cache nodes that 
+The query nodes are responsible for taking a user query, fanning this out to all indexers and cache nodes that 
 may have matching results based on service name and timestamp, and then aggregating the results before returning to the
 user.
 
@@ -10,7 +10,7 @@ The query service is a stateless service that contains no data. It executes the 
 * Performs a scatter-gather operation across the shards in different tiers (index and cache)
 * Returns the response to the UI.
 
-The query service exposes an Opensearch API over HTTP so existing UIs like Kibana/Grafana can query the data in KalDB.
+The query service exposes an Opensearch API over HTTP so existing UIs like Kibana/Grafana can query the data in Astra.
 
 ### Search protocol
 
@@ -30,7 +30,7 @@ deployment speed or updating configurations.
 ## Recommended alerts
 
 ### Results visible to query
-The amount of results being returned by KalDB when querying for the last five minutes is below the alerting threshold. 
+The amount of results being returned by Astra when querying for the last five minutes is below the alerting threshold. 
 The first step should be to identify if this is just affecting recent results, or all results. If no results are 
 available for query, regardless of timeframe, this indicates that the query nodes may be experiencing an issue, 
 or Zookeeper may be having an issue. 
